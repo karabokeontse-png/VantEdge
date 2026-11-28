@@ -90,6 +90,10 @@ object ScorePresentation {
         "TAXONOMY_MISS" -> "Not in the assessed requirement list"
         "UNSUPPORTED_CATEGORY" -> "This requirement type is not assessed yet"
         "PREFERENCE_NOT_ASSESSED" -> "Preferred item, not assessed"
+        "WEAK_LEXICAL_MATCH" ->
+            "A related-looking term was found in your profile, but we could not establish whether it meets this requirement."
+        "UNRECONCILED" ->
+            "Profile or qualification information was found but could not be reconciled with this requirement."
         else -> "Could not be assessed"
     }
 }
