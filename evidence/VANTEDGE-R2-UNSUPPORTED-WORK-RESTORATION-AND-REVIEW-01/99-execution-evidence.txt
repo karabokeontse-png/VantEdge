@@ -1,0 +1,32 @@
+VANTEDGE R2 — EXECUTION EVIDENCE REPORT — 2026-11-28
+Directive: VANTEDGE-R2-REGISTER-AMENDMENT-AND-SEVEN-FILE-RECONCILIATION-02
+Branch: r2/ci-draft-01
+Initial HEAD: 1037f2401b56d9d11c070111de016c0b6cd93f46
+Final HEAD: ea901d4ae4d41a225ec169b1ad38e16d5cc38c1b
+
+COMMITS
+ea901d4ae4d41a225ec169b1ad38e16d5cc38c1b fix(r2): implement Collection B D6 unresolved reason terminology
+a650f5a25c8ec73d01cfff9e950326e388e3202d fix(r2): implement Collection B D3 positive eligibility claim gate
+2c19869b4c452ad559ddc97d530ddea1700b3ab1 fix(r2): implement Collection B D1 weak-match lexical semantics
+9ae5112bef36b6e5a43a6fe918d8706ab93afb5f docs(governance): amend R2 verbatim rulings register
+
+PART A REGISTER HASHES
+original sha256=924f82263eb6454046fd1fc21abb11d45aadf300f8ac0a5869c9e0384aafa8ce lines=505
+amended  sha256=cfe8ae463b9a21cfec68e2c4c0acb4a24ba8652c2de4e692f0070e99fdd1bb8d lines=746
+amendment location: section 13, appended after original line 505
+contract sha256=8cbecb4761a33726e6222ef1fc75c8f75647d7c80248f48317a5009c309356a9
+AC block sha256=b6bfa442c7536f1006c558f1f6e04be997e602b7430bc858013bb8c8d6e97bd5
+D7/D8 source segment sha256=afc28507b84473852ee8168fa179fda12ddb1f0c27597f4a6d730b120ef0b088
+
+TEST COMMANDS
+1) gradle --offline --no-configuration-cache -Pandroid.aapt2FromMavenOverride=/opt/box64/wrap/aapt2 testDebugUnitTest [4 new classes] -> EXIT 1, 47 tests, 22 failures
+2) gradle --no-configuration-cache -Dhttp(s).proxyHost=127.0.0.1 -Dhttp(s).proxyPort=38685 -Pandroid.aapt2FromMavenOverride=/opt/box64/wrap/aapt2 testDebugUnitTest [14 committed classes] -> EXIT 0, 145 tests, 0 failures/errors/skipped
+XML: junit-final/TEST-*.xml (hashes in junit-final/SHA256SUMS.txt)
+
+FINAL STATUS
+ D .kotlin/sessions/kotlin-compiler-2063183475866383679.salive
+ D .kotlin/sessions/kotlin-compiler-4275405844873162927.salive
+?? OPENCODE.md
+?? VANTEDGE_CONTEXT_EXPORT/
+?? docs/contracts/
+REMOTE HEAD: ea901d4ae4d41a225ec169b1ad38e16d5cc38c1b

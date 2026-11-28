@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.vantedge.app.w5.scoring.GapAnalyzerTest" tests="7" skipped="0" failures="0" errors="0" timestamp="2026-11-28T00:33:11.222Z" hostname="localhost" time="0.028">
+  <properties/>
+  <testcase name="abovePoint6IsMatched" classname="com.vantedge.app.w5.scoring.GapAnalyzerTest" time="0.001"/>
+  <testcase name="exactlyPoint3IsWeak" classname="com.vantedge.app.w5.scoring.GapAnalyzerTest" time="0.005"/>
+  <testcase name="betweenPoint3AndPoint6IsWeak" classname="com.vantedge.app.w5.scoring.GapAnalyzerTest" time="0.001"/>
+  <testcase name="jaccard_disjointSetsReturnZero" classname="com.vantedge.app.w5.scoring.GapAnalyzerTest" time="0.002"/>
+  <testcase name="jaccard_identicalSetsReturnOne" classname="com.vantedge.app.w5.scoring.GapAnalyzerTest" time="0.001"/>
+  <testcase name="exactlyPoint6IsWeak" classname="com.vantedge.app.w5.scoring.GapAnalyzerTest" time="0.002"/>
+  <testcase name="belowPoint3IsMissing" classname="com.vantedge.app.w5.scoring.GapAnalyzerTest" time="0.002"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

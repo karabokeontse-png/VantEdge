@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.vantedge.app.w5.scoring.W5ScoreBaselineTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2026-11-28T00:57:59.266Z" hostname="localhost" time="0.34">
+  <properties/>
+  <testcase name="generate 50-fixture deterministic baseline" classname="com.vantedge.app.w5.scoring.W5ScoreBaselineTest" time="0.338"/>
+  <system-out><![CDATA[Baseline CSV written to /root/work/vantedge-verify-r2/app/build/reports/baseline_scores.csv with 50 fixtures
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

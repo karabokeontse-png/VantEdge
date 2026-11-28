@@ -1,0 +1,8 @@
+84749df7bcd25a5a3db32c54c6a3c63a36f309602c9044465eddf7af36fe53b8  /storage/emulated/0/Download/VANTEDGE-R2-RECON-2026-11-28/initial-files/CompatibilityRecordMapperUnknownQualificationTest.kt
+e7a30ba60c6b01bf0e4dd5fde58b430ae6d7f17b6a5558a3e75be7475ea90a0d  /storage/emulated/0/Download/VANTEDGE-R2-RECON-2026-11-28/initial-files/CycleViewModel.kt
+8b47e6d4f28343bb4cfc9a166a3431e76cb1ccb3bbe5230fbd39d78cc72d04c7  /storage/emulated/0/Download/VANTEDGE-R2-RECON-2026-11-28/initial-files/GapAnalyzer.kt
+138410686de00f3102eda9e7d788c5f1e9dccacd57db17e7f4353aaa41c97380  /storage/emulated/0/Download/VANTEDGE-R2-RECON-2026-11-28/initial-files/GapAnalyzerTest.kt
+5b8a60b2d66967c87ae980f67244b542fb3259ddf1efed86358583bbea0a4024  /storage/emulated/0/Download/VANTEDGE-R2-RECON-2026-11-28/initial-files/JobRequirementAdapterPhraseTest.kt
+60fc3246b20ac2dfd79986f25d20a664d936e6b50ecf5fe6b7fe1858ed7cff51  /storage/emulated/0/Download/VANTEDGE-R2-RECON-2026-11-28/initial-files/ScorePresentation.kt
+6cecc902062a3dc09f620d025ec5fbee89271050092dad7d644ec39125130cfc  /storage/emulated/0/Download/VANTEDGE-R2-RECON-2026-11-28/initial-files/WeakMatchPartialPresentationTest.kt
+924f82263eb6454046fd1fc21abb11d45aadf300f8ac0a5869c9e0384aafa8ce  /storage/emulated/0/Download/VANTEDGE-R2-RECON-2026-11-28/VANTEDGE-VERBATIM-RULINGS-REGISTER.ORIGINAL.md

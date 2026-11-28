@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.vantedge.app.w5.scoring.ProvisionalScoreTest" tests="11" skipped="0" failures="0" errors="0" timestamp="2026-11-28T00:57:59.044Z" hostname="localhost" time="0.06">
+  <properties/>
+  <testcase name="SeniorityFit alone supports a provisional score" classname="com.vantedge.app.w5.scoring.ProvisionalScoreTest" time="0.003"/>
+  <testcase name="legacy total score keeps unmeasured axes as zero" classname="com.vantedge.app.w5.scoring.ProvisionalScoreTest" time="0.008"/>
+  <testcase name="provisional score normalizes over measured weights only" classname="com.vantedge.app.w5.scoring.ProvisionalScoreTest" time="0.01"/>
+  <testcase name="SkillMatch alone supports a provisional score" classname="com.vantedge.app.w5.scoring.ProvisionalScoreTest" time="0.004"/>
+  <testcase name="provisional score stays within the unit interval" classname="com.vantedge.app.w5.scoring.ProvisionalScoreTest" time="0.003"/>
+  <testcase name="structural and constraint axes alone yield a null provisional score" classname="com.vantedge.app.w5.scoring.ProvisionalScoreTest" time="0.007"/>
+  <testcase name="KeywordCoverage alone supports a provisional score" classname="com.vantedge.app.w5.scoring.ProvisionalScoreTest" time="0.003"/>
+  <testcase name="fully measured input keeps provisional equal to legacy score" classname="com.vantedge.app.w5.scoring.ProvisionalScoreTest" time="0.003"/>
+  <testcase name="ExperienceAlignment alone supports a provisional score" classname="com.vantedge.app.w5.scoring.ProvisionalScoreTest" time="0.003"/>
+  <testcase name="all configured axes have positive weights summing to one" classname="com.vantedge.app.w5.scoring.ProvisionalScoreTest" time="0.0"/>
+  <testcase name="RoleRelevance alone supports a provisional score" classname="com.vantedge.app.w5.scoring.ProvisionalScoreTest" time="0.003"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

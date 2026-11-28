@@ -1,0 +1,23 @@
+diff --git a/app/src/main/java/com/vantedge/app/data/viewmodel/CycleViewModel.kt b/app/src/main/java/com/vantedge/app/data/viewmodel/CycleViewModel.kt
+index 76e2bdc..0d15a9f 100644
+--- a/app/src/main/java/com/vantedge/app/data/viewmodel/CycleViewModel.kt
++++ b/app/src/main/java/com/vantedge/app/data/viewmodel/CycleViewModel.kt
+@@ -118,6 +118,7 @@ class CycleViewModel(
+     }
+ 
+     var improvementContext: String? = null
++    var gapRerunInstruction: String = ""
+         private set
+ 
+     private var pipelineJob: Job? = null
+@@ -229,6 +230,10 @@ class CycleViewModel(
+         else
+             "Improve and strengthen the previous version."
+ 
++        gapRerunInstruction = when {
++            gaps.isNotBlank() -> "After any profile updates, rerun the compatibility analysis manually to assess changes."
++            else -> ""
++        }
+         currentMode = GenerationMode.IMPROVE
+     }
+ 

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.vantedge.app.data.storage.CompatibilityRecordLegacyJsonTest" tests="11" skipped="0" failures="0" errors="0" timestamp="2026-11-28T00:57:55.404Z" hostname="localhost" time="0.717">
+  <properties/>
+  <testcase name="confirmed gap and preferred assessment round trip" classname="com.vantedge.app.data.storage.CompatibilityRecordLegacyJsonTest" time="0.594"/>
+  <testcase name="recorded empty inventory stays distinct from unknown coverage" classname="com.vantedge.app.data.storage.CompatibilityRecordLegacyJsonTest" time="0.012"/>
+  <testcase name="existing record fields remain preserved" classname="com.vantedge.app.data.storage.CompatibilityRecordLegacyJsonTest" time="0.011"/>
+  <testcase name="recorded coverage and provisional values round trip" classname="com.vantedge.app.data.storage.CompatibilityRecordLegacyJsonTest" time="0.005"/>
+  <testcase name="gaps prevent a positive eligibility claim" classname="com.vantedge.app.data.storage.CompatibilityRecordLegacyJsonTest" time="0.026"/>
+  <testcase name="missing coverage fields deserialize to unknown" classname="com.vantedge.app.data.storage.CompatibilityRecordLegacyJsonTest" time="0.01"/>
+  <testcase name="unassessed reason survives serialization" classname="com.vantedge.app.data.storage.CompatibilityRecordLegacyJsonTest" time="0.011"/>
+  <testcase name="explicit null evaluationComplete remains unknown" classname="com.vantedge.app.data.storage.CompatibilityRecordLegacyJsonTest" time="0.017"/>
+  <testcase name="explicit true remains authoritative when the record permits it" classname="com.vantedge.app.data.storage.CompatibilityRecordLegacyJsonTest" time="0.006"/>
+  <testcase name="missing evaluationComplete deserializes to unknown" classname="com.vantedge.app.data.storage.CompatibilityRecordLegacyJsonTest" time="0.004"/>
+  <testcase name="serialization round trip preserves unknown state" classname="com.vantedge.app.data.storage.CompatibilityRecordLegacyJsonTest" time="0.008"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

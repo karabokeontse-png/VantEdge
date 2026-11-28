@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.vantedge.app.ui.screens.UnassessedPresentationTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-11-28T00:57:58.367Z" hostname="localhost" time="0.005">
+  <properties/>
+  <testcase name="unassessed requirements are counted and listed" classname="com.vantedge.app.ui.screens.UnassessedPresentationTest" time="0.0"/>
+  <testcase name="legacy record has unknown coverage" classname="com.vantedge.app.ui.screens.UnassessedPresentationTest" time="0.0"/>
+  <testcase name="reason labels are stable and readable" classname="com.vantedge.app.ui.screens.UnassessedPresentationTest" time="0.0"/>
+  <testcase name="recorded empty coverage is distinct from unknown coverage" classname="com.vantedge.app.ui.screens.UnassessedPresentationTest" time="0.001"/>
+  <testcase name="coverage does not make an incomplete record authoritative" classname="com.vantedge.app.ui.screens.UnassessedPresentationTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

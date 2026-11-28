@@ -1,0 +1,125 @@
+Directive: VANTEDGE-R2-REGISTER-AMENDMENT-AND-SEVEN-FILE-RECONCILIATION-02
+Date: 28 November 2026
+=== BRANCH ===
+r2/ci-draft-01
+=== HEAD ===
+1037f2401b56d9d11c070111de016c0b6cd93f46
+=== STATUS --short ===
+ D .kotlin/sessions/kotlin-compiler-2063183475866383679.salive
+ D .kotlin/sessions/kotlin-compiler-4275405844873162927.salive
+ M app/src/main/java/com/vantedge/app/data/viewmodel/CycleViewModel.kt
+ M app/src/main/java/com/vantedge/app/ui/screens/ScorePresentation.kt
+ M app/src/main/java/com/vantedge/app/w5/scoring/GapAnalyzer.kt
+?? OPENCODE.md
+?? VANTEDGE_CONTEXT_EXPORT/
+?? app/src/test/java/com/vantedge/app/data/domain/CompatibilityRecordMapperUnknownQualificationTest.kt
+?? app/src/test/java/com/vantedge/app/data/domain/WeakMatchPartialPresentationTest.kt
+?? app/src/test/java/com/vantedge/app/w5/scoring/GapAnalyzerTest.kt
+?? app/src/test/java/com/vantedge/app/w5/scoring/JobRequirementAdapterPhraseTest.kt
+?? docs/
+=== STAGED DIFF (git diff --cached) ===
+=== UNSTAGED DIFF (git diff) ===
+diff --git a/.kotlin/sessions/kotlin-compiler-2063183475866383679.salive b/.kotlin/sessions/kotlin-compiler-2063183475866383679.salive
+deleted file mode 100644
+index e69de29..0000000
+diff --git a/.kotlin/sessions/kotlin-compiler-4275405844873162927.salive b/.kotlin/sessions/kotlin-compiler-4275405844873162927.salive
+deleted file mode 100644
+index e69de29..0000000
+diff --git a/app/src/main/java/com/vantedge/app/data/viewmodel/CycleViewModel.kt b/app/src/main/java/com/vantedge/app/data/viewmodel/CycleViewModel.kt
+index 76e2bdc..0d15a9f 100644
+--- a/app/src/main/java/com/vantedge/app/data/viewmodel/CycleViewModel.kt
++++ b/app/src/main/java/com/vantedge/app/data/viewmodel/CycleViewModel.kt
+@@ -118,6 +118,7 @@ class CycleViewModel(
+     }
+ 
+     var improvementContext: String? = null
++    var gapRerunInstruction: String = ""
+         private set
+ 
+     private var pipelineJob: Job? = null
+@@ -229,6 +230,10 @@ class CycleViewModel(
+         else
+             "Improve and strengthen the previous version."
+ 
++        gapRerunInstruction = when {
++            gaps.isNotBlank() -> "After any profile updates, rerun the compatibility analysis manually to assess changes."
++            else -> ""
++        }
+         currentMode = GenerationMode.IMPROVE
+     }
+ 
+diff --git a/app/src/main/java/com/vantedge/app/ui/screens/ScorePresentation.kt b/app/src/main/java/com/vantedge/app/ui/screens/ScorePresentation.kt
+index 881b904..9de3eab 100644
+--- a/app/src/main/java/com/vantedge/app/ui/screens/ScorePresentation.kt
++++ b/app/src/main/java/com/vantedge/app/ui/screens/ScorePresentation.kt
+@@ -17,8 +17,32 @@ object ScorePresentation {
+     fun isAuthoritative(record: CompatibilityRecord): Boolean =
+         ScoreCompleteness.isAuthoritative(record)
+ 
++    /**
++     * [CED-2.4.1] Positive full-eligibility claim gate (fail closed):
++     * authoritative evaluation AND zero confirmed gaps AND zero blocking
++     * unresolved MANDATORY/IMPORTANT/null-importance requirements.
++     */
+     fun eligibilityClaimAllowed(record: CompatibilityRecord): Boolean =
+-        isAuthoritative(record) && record.gaps.isEmpty()
++        isAuthoritative(record) &&
++            record.gaps.isEmpty() &&
++            !hasBlockingUnresolvedNonPreferred(record)
++
++    private fun hasBlockingUnresolvedNonPreferred(record: CompatibilityRecord): Boolean =
++        record.requirementAssessments.orEmpty().any {
++            it.state == RequirementAssessmentState.UNASSESSED &&
++                (it.importance == null || it.importance == "MANDATORY" || it.importance == "IMPORTANT")
++        }
++
++    /** [CED-2.2] Assessment coverage = how many requirements have been assessed. */
++    fun assessmentCoverage(record: CompatibilityRecord): Int? =
++        record.requirementAssessments?.size
++
++    /** [CED-2.2] Live match-ratio when a coverage figure is available. */
++    fun liveMatchRatio(record: CompatibilityRecord): Int? {
++        val aa = record.requirementAssessments ?: return null
++        val covered = aa.count { it.state != RequirementAssessmentState.UNASSESSED }
++        return if (covered == 0) 0 else ((aa.count { it.state == RequirementAssessmentState.MATCHED } * 100) / covered)
++    }
+ 
+     fun scoreText(record: CompatibilityRecord): String =
+         if (isAuthoritative(record)) "${record.score}%" else "—"
+@@ -77,6 +101,10 @@ object ScorePresentation {
+         "TAXONOMY_MISS" -> "Not in the assessed requirement list"
+         "UNSUPPORTED_CATEGORY" -> "This requirement type is not assessed yet"
+         "PREFERENCE_NOT_ASSESSED" -> "Preferred item, not assessed"
++        "WEAK_LEXICAL_MATCH" ->
++            "A related-looking term was found in your profile, but we could not establish whether it meets this requirement."
++        "UNRECONCILED" ->
++            "Profile or qualification information was found but could not be reconciled with this requirement."
+         else -> "Could not be assessed"
+     }
+ }
+diff --git a/app/src/main/java/com/vantedge/app/w5/scoring/GapAnalyzer.kt b/app/src/main/java/com/vantedge/app/w5/scoring/GapAnalyzer.kt
+index d4a3877..3b802aa 100644
+--- a/app/src/main/java/com/vantedge/app/w5/scoring/GapAnalyzer.kt
++++ b/app/src/main/java/com/vantedge/app/w5/scoring/GapAnalyzer.kt
+@@ -1,6 +1,13 @@
+ package com.vantedge.app.w5.scoring
+ 
+ object GapAnalyzer {
++    fun jaccard(a: Set<String>, b: Set<String>): Double {
++        if (a.isEmpty() && b.isEmpty()) return 0.0
++        val union = a union b
++        if (union.isEmpty()) return 0.0
++        return (a intersect b).size.toDouble() / union.size.toDouble()
++    }
++
+     fun analyze(profile: ValidatedProfile, job: ValidatedJob, assets: ValidationAssets): GapAnalysis {
+         if (profile.skills.isEmpty()) {
+             val unassessed = job.requiredSkills.map {
+=== SEVEN FILE HASHES (sha256) ===
+60fc3246b20ac2dfd79986f25d20a664d936e6b50ecf5fe6b7fe1858ed7cff51  app/src/main/java/com/vantedge/app/ui/screens/ScorePresentation.kt
+e7a30ba60c6b01bf0e4dd5fde58b430ae6d7f17b6a5558a3e75be7475ea90a0d  app/src/main/java/com/vantedge/app/data/viewmodel/CycleViewModel.kt
+8b47e6d4f28343bb4cfc9a166a3431e76cb1ccb3bbe5230fbd39d78cc72d04c7  app/src/main/java/com/vantedge/app/w5/scoring/GapAnalyzer.kt
+84749df7bcd25a5a3db32c54c6a3c63a36f309602c9044465eddf7af36fe53b8  app/src/test/java/com/vantedge/app/data/domain/CompatibilityRecordMapperUnknownQualificationTest.kt
+6cecc902062a3dc09f620d025ec5fbee89271050092dad7d644ec39125130cfc  app/src/test/java/com/vantedge/app/data/domain/WeakMatchPartialPresentationTest.kt
+138410686de00f3102eda9e7d788c5f1e9dccacd57db17e7f4353aaa41c97380  app/src/test/java/com/vantedge/app/w5/scoring/GapAnalyzerTest.kt
+5b8a60b2d66967c87ae980f67244b542fb3259ddf1efed86358583bbea0a4024  app/src/test/java/com/vantedge/app/w5/scoring/JobRequirementAdapterPhraseTest.kt

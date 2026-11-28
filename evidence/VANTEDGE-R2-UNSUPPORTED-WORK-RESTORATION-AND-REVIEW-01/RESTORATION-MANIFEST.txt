@@ -1,0 +1,23 @@
+VANTEDGE-R2-UNSUPPORTED-WORK-RESTORATION-AND-REVIEW-01 — RESTORATION MANIFEST
+Source archive: /storage/emulated/0/Download/VANTEDGE-R2-RECON-2026-11-28
+Destination: evidence/VANTEDGE-R2-UNSUPPORTED-WORK-RESTORATION-AND-REVIEW-01
+
+relative_path | source_sha256 | dest_sha256 | size_bytes | source_unchanged | copy_match
+40-unsupported/CycleViewModel.unsupported.patch | 7dea512774adc512b998d27440dcf4ed4b52d7f28ca7a0aaa6f998ef904a6078 | 7dea512774adc512b998d27440dcf4ed4b52d7f28ca7a0aaa6f998ef904a6078 | 902 | True | True
+40-unsupported/ScorePresentation.S2.unsupported.txt | 26c57091a483ab16f50d83cc51275babaac52c9b2ce37fdd31def8ad0e561751 | 26c57091a483ab16f50d83cc51275babaac52c9b2ce37fdd31def8ad0e561751 | 603 | True | True
+40-unsupported/CompatibilityRecordMapperUnknownQualificationTest.kt.unsupported.patch | 5b9ccfb9e99dcc18ed174c303312f2bfcf630d0f59496c24b94d27b4869328bc | 5b9ccfb9e99dcc18ed174c303312f2bfcf630d0f59496c24b94d27b4869328bc | 10595 | True | True
+40-unsupported/WeakMatchPartialPresentationTest.kt.unsupported.patch | 98fcfdd0dc94ab83fc83afb3713d808ad64ebfb55e2e339be68c40237995e858 | 98fcfdd0dc94ab83fc83afb3713d808ad64ebfb55e2e339be68c40237995e858 | 12309 | True | True
+40-unsupported/JobRequirementAdapterPhraseTest.kt.unsupported.patch | 4037f0f65e83bcfe9b9deffeb886c17851270def2cfec842d642e1e2289cef19 | 4037f0f65e83bcfe9b9deffeb886c17851270def2cfec842d642e1e2289cef19 | 5689 | True | True
+40-unsupported/SHA256SUMS.txt | 08a68d85daed5034670e14139a5b12bae223f2534f5deb6fdf74aaca644af26e | 08a68d85daed5034670e14139a5b12bae223f2534f5deb6fdf74aaca644af26e | 943 | True | True
+initial-files/CycleViewModel.kt | e7a30ba60c6b01bf0e4dd5fde58b430ae6d7f17b6a5558a3e75be7475ea90a0d | e7a30ba60c6b01bf0e4dd5fde58b430ae6d7f17b6a5558a3e75be7475ea90a0d | 26275 | True | True
+initial-files/ScorePresentation.kt | 60fc3246b20ac2dfd79986f25d20a664d936e6b50ecf5fe6b7fe1858ed7cff51 | 60fc3246b20ac2dfd79986f25d20a664d936e6b50ecf5fe6b7fe1858ed7cff51 | 4999 | True | True
+initial-files/CompatibilityRecordMapperUnknownQualificationTest.kt | 84749df7bcd25a5a3db32c54c6a3c63a36f309602c9044465eddf7af36fe53b8 | 84749df7bcd25a5a3db32c54c6a3c63a36f309602c9044465eddf7af36fe53b8 | 9969 | True | True
+initial-files/WeakMatchPartialPresentationTest.kt | 6cecc902062a3dc09f620d025ec5fbee89271050092dad7d644ec39125130cfc | 6cecc902062a3dc09f620d025ec5fbee89271050092dad7d644ec39125130cfc | 11698 | True | True
+initial-files/JobRequirementAdapterPhraseTest.kt | 5b8a60b2d66967c87ae980f67244b542fb3259ddf1efed86358583bbea0a4024 | 5b8a60b2d66967c87ae980f67244b542fb3259ddf1efed86358583bbea0a4024 | 5212 | True | True
+initial-files/SHA256SUMS.txt | 2083c05fc1a44bb7d3c792055409e5d76e868b1fd0906fd7a31be4588c8011b9 | 2083c05fc1a44bb7d3c792055409e5d76e868b1fd0906fd7a31be4588c8011b9 | 1334 | True | True
+41-hunk-mapping.txt | f18bf8d60936cffb7ee0c2c97ff5a9a4c6314f141e1f659e8b4e378fc364f844 | f18bf8d60936cffb7ee0c2c97ff5a9a4c6314f141e1f659e8b4e378fc364f844 | 6661 | True | True
+99-execution-evidence.txt | 12f24726cdb3335a267dbbbbdbd95ce686c6a2366e15154155c3733d8161c1f8 | 12f24726cdb3335a267dbbbbdbd95ce686c6a2366e15154155c3733d8161c1f8 | 1951 | True | True
+
+ALL CHECKS PASS: True
+Downloads originals present: True
+Patch reconstruction vs snapshot: all 3 new-file patches and the CycleViewModel modification reproduce their initial-file snapshots exactly (in-memory verification).

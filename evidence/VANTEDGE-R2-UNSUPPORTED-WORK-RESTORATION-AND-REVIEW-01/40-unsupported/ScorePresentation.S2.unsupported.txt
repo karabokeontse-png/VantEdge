@@ -1,0 +1,11 @@
+    /** [CED-2.2] Assessment coverage = how many requirements have been assessed. */
+    fun assessmentCoverage(record: CompatibilityRecord): Int? =
+        record.requirementAssessments?.size
+
+    /** [CED-2.2] Live match-ratio when a coverage figure is available. */
+    fun liveMatchRatio(record: CompatibilityRecord): Int? {
+        val aa = record.requirementAssessments ?: return null
+        val covered = aa.count { it.state != RequirementAssessmentState.UNASSESSED }
+        return if (covered == 0) 0 else ((aa.count { it.state == RequirementAssessmentState.MATCHED } * 100) / covered)
+    }
+

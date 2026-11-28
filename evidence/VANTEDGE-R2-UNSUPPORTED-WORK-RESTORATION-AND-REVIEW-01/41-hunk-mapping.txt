@@ -1,0 +1,109 @@
+VANTEDGE R2 PART B — HUNK-BY-HUNK MAPPING (corrected register used as authority)
+Directive: VANTEDGE-R2-REGISTER-AMENDMENT-AND-SEVEN-FILE-RECONCILIATION-02
+Date: 2026-11-28
+
+SCOPE FILES AND INITIAL HASHES
+60fc3246...  app/src/main/java/com/vantedge/app/ui/screens/ScorePresentation.kt
+e7a30ba6...  app/src/main/java/com/vantedge/app/data/viewmodel/CycleViewModel.kt
+8b47e6d4...  app/src/main/java/com/vantedge/app/w5/scoring/GapAnalyzer.kt
+84749df7...  app/src/test/java/com/vantedge/app/data/domain/CompatibilityRecordMapperUnknownQualificationTest.kt
+6cecc902...  app/src/test/java/com/vantedge/app/data/domain/WeakMatchPartialPresentationTest.kt
+13841068...  app/src/test/java/com/vantedge/app/w5/scoring/GapAnalyzerTest.kt
+5b8a60b2...  app/src/test/java/com/vantedge/app/w5/scoring/JobRequirementAdapterPhraseTest.kt
+
+HUNK S1 — ScorePresentation.kt lines 20-34 (working-tree numbering)
+Change: added KDoc [CED-2.4.1]; eligibilityClaimAllowed now also requires
+!hasBlockingUnresolvedNonPreferred(record); helper flags UNASSESSED assessments
+with importance null/MANDATORY/IMPORTANT.
+Ruling: Collection B D3 ("Any unresolved MANDATORY or IMPORTANT requirement
+prevents a positive full-eligibility claim") + AC10 ("You meet all requirements"
+only when completeness and requirement-assessment conditions are satisfied and
+no confirmed gaps remain). Null importance is fail-closed under AC10's
+requirement-assessment condition, not a change to source importance (D4).
+Explanation: direct implementation of the D3 independent eligibility rule;
+previously only authority plus empty gaps were checked.
+Relevant tests: ScorePresentationTest 13/13 pass; UnassessedPresentationTest
+5/5 pass; NavigationEligibilityTest 6/6 pass. No new dedicated test supplied.
+Classification: SUPPORTED.
+
+HUNK S2 — ScorePresentation.kt lines 36-45 (working-tree numbering)
+Change: added assessmentCoverage() and liveMatchRatio() derived from
+requirementAssessments.
+Ruling considered: Collection B D7. D7 requires that a match ratio not be
+presented without assessment-coverage context when unresolved MANDATORY
+requirements exist, that measurements not become alternative scoring
+authorities, and that existing integrity equations be reconciled before
+implementation.
+Explanation: helpers compute a percentage but are not wired to any presentation
+gate; no evidence of the required reconciliation; no test exercises them.
+Relevant tests: none (grep shows zero call sites outside the declaration).
+Classification: UNSUPPORTED — no authorizing ruling for this API and D7's
+precondition is not evidenced. Preserved at 40-unsupported/ScorePresentation.S2.unsupported.txt.
+
+HUNK S3 — ScorePresentation.kt lines 104-107 (working-tree numbering)
+Change: added unassessedReasonLabel cases WEAK_LEXICAL_MATCH and UNRECONCILED.
+Ruling: Collection B D6 (preferred WEAK wording; other unresolved states receive
+wording appropriate to their reason; a qualification category alone does not
+establish a match). WEAK text matches D6 verbatim.
+Relevant tests: UnassessedPresentationTest reason-label suite 5/5 pass (existing
+labels); no new test for the two added labels.
+Classification: SUPPORTED.
+
+HUNK G1 — GapAnalyzer.kt lines 4-9 (working-tree numbering)
+Change: added public jaccard(a,b) helper; analyze() unchanged and now resolves
+the lexical calculation to this member. Formula is identical to W5Utils.jaccard.
+Ruling: Collection B D1 (WEAK is unresolved lexical similarity, not partial
+competence; current mechanism measures lexical overlap only) + AC11 (deterministic
+W5 results unchanged).
+Relevant tests: GapAnalyzerTest 7/7 pass, including five 0.3/0.6 boundary cases
+and both jaccard cases. W5ScoreBaselineTest 1/1 and W5ScoreEngineTest 34/34 pass.
+Classification: SUPPORTED (test seam for the D1 lexical band; no scoring change).
+
+HUNK C1 — CycleViewModel.kt lines 121 and 233-236 (working-tree numbering)
+Change: added gapRerunInstruction property and set it in improveFromCycle to
+"After any profile updates, rerun the compatibility analysis manually to assess
+changes." when confirmed gaps exist.
+Ruling considered: Collection B D2/D5. D2 requires a genuine clarification path
+so users are not permanently unable to resolve an incomplete assessment; D5
+defines three destinations (address gaps / clarify related terms / supply missing
+information).
+Explanation: the string is never read anywhere in the codebase (grep: two
+declaration/assignment hits only). A manual-rerun instruction is not one of the
+D5 destinations and does not implement a clarification path.
+Relevant tests: CycleViewModelHandoffLifecycleTest 10/10 pass (does not exercise
+the unused property).
+Classification: UNSUPPORTED (dead, unauthorized UI text). Preserved at
+40-unsupported/CycleViewModel.unsupported.patch.
+
+TEST T1 — CompatibilityRecordMapperUnknownQualificationTest.kt (13 tests)
+Tests assert Collection B D8 four-part qualification-absence rule, D4 importance
+preservation and AC-level aggregates against CompatibilityRecordMapper.kt, which
+is OUT OF SCOPE and unmodified at HEAD. Result: 13 tests, 8 failures, 0 errors,
+0 skipped. Failures include "expected UNASSESSED but was CONFIRMED_GAP",
+"expected UNSUPPORTED_CATEGORY but was PROFILE_QUALIFICATION_EVIDENCE_ABSENT",
+"expected PREFERRED but was MANDATORY".
+Classification: UNSUPPORTED (red tests; required production behavior is outside
+the seven-file scope). Preserved at 40-unsupported/*.unsupported.patch.
+
+TEST T2 — WeakMatchPartialPresentationTest.kt (13 tests)
+Tests assert D1/D4/D8 weak-match and qualification semantics against unmodified
+mapper/adapter code. Result: 13 tests, 10 failures, 0 errors, 0 skipped.
+Classification: UNSUPPORTED (red tests). Preserved.
+
+TEST T3 — GapAnalyzerTest.kt (7 tests)
+Result: 7 tests, 0 failures, 0 errors, 0 skipped. Verifies G1.
+Classification: SUPPORTED.
+
+TEST T4 — JobRequirementAdapterPhraseTest.kt (14 tests)
+Tests assert adapter classification/importance behavior against unmodified
+JobRequirementAdapter.kt. Result: 14 tests, 4 failures, 0 errors, 0 skipped.
+Classification: UNSUPPORTED (red tests). Preserved.
+
+AGGREGATE TEST EVIDENCE
+New four-class run: 47 tests, 22 failed, 25 passed, 0 errors, 0 skipped (exit 1).
+Existing relevant suite run: 138 tests, 0 failed, 0 errors, 0 skipped (exit 0).
+Canonical build script has a pre-existing configuration defect (nested android.kotlin
+DSL with AGP 9.3.1/Kotlin 2.3.21 -> NoClassDefFoundError on script closure); tests
+were therefore executed in isolated worktree /root/work/vantedge-verify-r2 with
+only that build-script line removed. All seven source files were hash-identical
+to the canonical working tree (verified).

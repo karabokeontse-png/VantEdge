@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.vantedge.app.data.viewmodel.CycleViewModelHandoffLifecycleTest" tests="10" skipped="0" failures="0" errors="0" timestamp="2026-11-28T00:57:56.177Z" hostname="localhost" time="2.054">
+  <properties/>
+  <testcase name="releasedOwnership_cannotReceiveLaterFeedback" classname="com.vantedge.app.data.viewmodel.CycleViewModelHandoffLifecycleTest" time="1.371"/>
+  <testcase name="supersededOperation_cannotPublishOrClearNewerFeedback" classname="com.vantedge.app.data.viewmodel.CycleViewModelHandoffLifecycleTest" time="0.323"/>
+  <testcase name="claimBeforeGenerationFinishes_feedbackDeliveredOnce" classname="com.vantedge.app.data.viewmodel.CycleViewModelHandoffLifecycleTest" time="0.063"/>
+  <testcase name="staleDestination_cannotReleaseOrAcknowledgeNewerHandoff" classname="com.vantedge.app.data.viewmodel.CycleViewModelHandoffLifecycleTest" time="0.025"/>
+  <testcase name="generationFinishesBeforeClaim_feedbackRetainedAndConsumedOnce" classname="com.vantedge.app.data.viewmodel.CycleViewModelHandoffLifecycleTest" time="0.059"/>
+  <testcase name="commitDuringGeneration_invalidatesObsoleteOwnership_persistenceIndependent" classname="com.vantedge.app.data.viewmodel.CycleViewModelHandoffLifecycleTest" time="0.092"/>
+  <testcase name="successfulOutcome_publishesNoFeedback" classname="com.vantedge.app.data.viewmodel.CycleViewModelHandoffLifecycleTest" time="0.018"/>
+  <testcase name="partialAndFailureOutcomes_produceFeedbackOnly" classname="com.vantedge.app.data.viewmodel.CycleViewModelHandoffLifecycleTest" time="0.027"/>
+  <testcase name="indeterminateOutcome_isNotSuccessNorFailure" classname="com.vantedge.app.data.viewmodel.CycleViewModelHandoffLifecycleTest" time="0.027"/>
+  <testcase name="dismissDuringGeneration_invalidatesObsoleteOwnership_persistenceIndependent" classname="com.vantedge.app.data.viewmodel.CycleViewModelHandoffLifecycleTest" time="0.039"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

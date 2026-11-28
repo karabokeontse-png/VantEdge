@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.vantedge.app.w5.scoring.JobTitleRoleRelevanceProductionTest" tests="8" skipped="0" failures="0" errors="0" timestamp="2026-11-28T00:37:16.188Z" hostname="localhost" time="0.142">
+  <properties/>
+  <testcase name="total score aggregation is deterministic and follows weights" classname="com.vantedge.app.w5.scoring.JobTitleRoleRelevanceProductionTest" time="0.055"/>
+  <testcase name="job seniority derives from requiredYears alone even when title keyword conflicts" classname="com.vantedge.app.w5.scoring.JobTitleRoleRelevanceProductionTest" time="0.005"/>
+  <testcase name="adapter returns exact supplied vacancy title" classname="com.vantedge.app.w5.scoring.JobTitleRoleRelevanceProductionTest" time="0.002"/>
+  <testcase name="seniority fit is invariant to conflicting title for identical required years" classname="com.vantedge.app.w5.scoring.JobTitleRoleRelevanceProductionTest" time="0.004"/>
+  <testcase name="production engine forwards job title so role relevance raises the score" classname="com.vantedge.app.w5.scoring.JobTitleRoleRelevanceProductionTest" time="0.057"/>
+  <testcase name="missing required years leaves job seniority unknown" classname="com.vantedge.app.w5.scoring.JobTitleRoleRelevanceProductionTest" time="0.002"/>
+  <testcase name="production analysis path computes positive role relevance from supplied title" classname="com.vantedge.app.w5.scoring.JobTitleRoleRelevanceProductionTest" time="0.008"/>
+  <testcase name="structural completeness reflects populated title field" classname="com.vantedge.app.w5.scoring.JobTitleRoleRelevanceProductionTest" time="0.004"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

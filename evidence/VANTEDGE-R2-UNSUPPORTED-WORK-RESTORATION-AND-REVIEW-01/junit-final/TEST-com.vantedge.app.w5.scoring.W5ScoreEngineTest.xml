@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.vantedge.app.w5.scoring.W5ScoreEngineTest" tests="34" skipped="0" failures="0" errors="0" timestamp="2026-11-28T00:57:59.635Z" hostname="localhost" time="0.417">
+  <properties/>
+  <testcase name="correlationId continuity verification" classname="com.vantedge.app.w5.scoring.W5ScoreEngineTest" time="0.004"/>
+  <testcase name="roleRelevance evaluator independent test" classname="com.vantedge.app.w5.scoring.W5ScoreEngineTest" time="0.002"/>
+  <testcase name="rejected profile results in zero confidence" classname="com.vantedge.app.w5.scoring.W5ScoreEngineTest" time="0.002"/>
+  <testcase name="hintBuilder independent test" classname="com.vantedge.app.w5.scoring.W5ScoreEngineTest" time="0.001"/>
+  <testcase name="adapter handles degraded decisions" classname="com.vantedge.app.w5.scoring.W5ScoreEngineTest" time="0.098"/>
+  <testcase name="adapter produces correct ValidatedJob from JobExtractionResult" classname="com.vantedge.app.w5.scoring.W5ScoreEngineTest" time="0.002"/>
+  <testcase name="degraded profile reduces confidence" classname="com.vantedge.app.w5.scoring.W5ScoreEngineTest" time="0.009"/>
+  <testcase name="seniorityFit evaluator independent test" classname="com.vantedge.app.w5.scoring.W5ScoreEngineTest" time="0.001"/>
+  <testcase name="seniorityFit returns 0 when either level is null" classname="com.vantedge.app.w5.scoring.W5ScoreEngineTest" time="0.0"/>
+  <testcase name="SeniorityDeriver derive from experience" classname="com.vantedge.app.w5.scoring.W5ScoreEngineTest" time="0.001"/>
+  <testcase name="SeniorityDeriver toIndex" classname="com.vantedge.app.w5.scoring.W5ScoreEngineTest" time="0.0"/>
+  <testcase name="SeniorityDeriver derive from title" classname="com.vantedge.app.w5.scoring.W5ScoreEngineTest" time="0.001"/>
+  <testcase name="division by zero safety - empty requiredSkills skillMatch" classname="com.vantedge.app.w5.scoring.W5ScoreEngineTest" time="0.001"/>
+  <testcase name="provisional score excludes unmeasured axes and matches legacy when complete" classname="com.vantedge.app.w5.scoring.W5ScoreEngineTest" time="0.003"/>
+  <testcase name="division by zero safety - empty requiredYears" classname="com.vantedge.app.w5.scoring.W5ScoreEngineTest" time="0.003"/>
+  <testcase name="adapter produces correct ValidatedProfile from StructuredProfileExtraction" classname="com.vantedge.app.w5.scoring.W5ScoreEngineTest" time="0.005"/>
+  <testcase name="skillMatch evaluator independent test" classname="com.vantedge.app.w5.scoring.W5ScoreEngineTest" time="0.001"/>
+  <testcase name="unknown required axes are flagged and not treated as measured zero" classname="com.vantedge.app.w5.scoring.W5ScoreEngineTest" time="0.003"/>
+  <testcase name="expand utility adds synonyms" classname="com.vantedge.app.w5.scoring.W5ScoreEngineTest" time="0.0"/>
+  <testcase name="tokenize utility produces correct tokens" classname="com.vantedge.app.w5.scoring.W5ScoreEngineTest" time="0.0"/>
+  <testcase name="structuralCompleteness evaluator independent test" classname="com.vantedge.app.w5.scoring.W5ScoreEngineTest" time="0.0"/>
+  <testcase name="fixed dataset produces expected scores" classname="com.vantedge.app.w5.scoring.W5ScoreEngineTest" time="0.002"/>
+  <testcase name="gapAnalyzer independent test" classname="com.vantedge.app.w5.scoring.W5ScoreEngineTest" time="0.0"/>
+  <testcase name="jaccard similarity produces correct values" classname="com.vantedge.app.w5.scoring.W5ScoreEngineTest" time="0.0"/>
+  <testcase name="experienceAlignment evaluator independent test" classname="com.vantedge.app.w5.scoring.W5ScoreEngineTest" time="0.0"/>
+  <testcase name="adapter handles reject decisions" classname="com.vantedge.app.w5.scoring.W5ScoreEngineTest" time="0.01"/>
+  <testcase name="100-run identical output validation" classname="com.vantedge.app.w5.scoring.W5ScoreEngineTest" time="0.242"/>
+  <testcase name="fully measured input yields a complete evaluation" classname="com.vantedge.app.w5.scoring.W5ScoreEngineTest" time="0.004"/>
+  <testcase name="division by zero safety - empty keywords" classname="com.vantedge.app.w5.scoring.W5ScoreEngineTest" time="0.002"/>
+  <testcase name="constraintCompliance evaluator independent test" classname="com.vantedge.app.w5.scoring.W5ScoreEngineTest" time="0.001"/>
+  <testcase name="division by zero safety - RequiredProfileFields empty" classname="com.vantedge.app.w5.scoring.W5ScoreEngineTest" time="0.003"/>
+  <testcase name="null handling - currentTitle and seniorityLevel are null" classname="com.vantedge.app.w5.scoring.W5ScoreEngineTest" time="0.002"/>
+  <testcase name="keywordCoverage evaluator independent test" classname="com.vantedge.app.w5.scoring.W5ScoreEngineTest" time="0.001"/>
+  <testcase name="computeInputHash is deterministic" classname="com.vantedge.app.w5.scoring.W5ScoreEngineTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

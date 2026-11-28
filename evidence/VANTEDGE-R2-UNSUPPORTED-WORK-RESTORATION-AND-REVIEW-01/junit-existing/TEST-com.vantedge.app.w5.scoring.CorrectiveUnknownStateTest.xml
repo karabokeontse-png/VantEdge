@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.vantedge.app.w5.scoring.CorrectiveUnknownStateTest" tests="10" skipped="0" failures="0" errors="0" timestamp="2026-11-28T00:37:15.816Z" hostname="localhost" time="0.297">
+  <properties/>
+  <testcase name="unassessed qualification evidence is not a mandatory gap and is incomplete" classname="com.vantedge.app.w5.scoring.CorrectiveUnknownStateTest" time="0.235"/>
+  <testcase name="empty job required skills keeps skill match unmeasured" classname="com.vantedge.app.w5.scoring.CorrectiveUnknownStateTest" time="0.004"/>
+  <testcase name="evidence-supported skill gaps are preserved" classname="com.vantedge.app.w5.scoring.CorrectiveUnknownStateTest" time="0.003"/>
+  <testcase name="evidence-supported qualification gaps are preserved and complete" classname="com.vantedge.app.w5.scoring.CorrectiveUnknownStateTest" time="0.008"/>
+  <testcase name="empty profile roles and title keeps role relevance unmeasured" classname="com.vantedge.app.w5.scoring.CorrectiveUnknownStateTest" time="0.003"/>
+  <testcase name="blank job title keeps role relevance unmeasured" classname="com.vantedge.app.w5.scoring.CorrectiveUnknownStateTest" time="0.006"/>
+  <testcase name="empty skill evidence keeps the evaluation incomplete" classname="com.vantedge.app.w5.scoring.CorrectiveUnknownStateTest" time="0.011"/>
+  <testcase name="unassessed skills are not classified as confirmed gaps" classname="com.vantedge.app.w5.scoring.CorrectiveUnknownStateTest" time="0.003"/>
+  <testcase name="empty skills preserve mapped requirements as unassessed inventory" classname="com.vantedge.app.w5.scoring.CorrectiveUnknownStateTest" time="0.004"/>
+  <testcase name="matching qualification evidence produces no gap and stays complete" classname="com.vantedge.app.w5.scoring.CorrectiveUnknownStateTest" time="0.014"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

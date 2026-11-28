@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.vantedge.app.w5.scoring.RequirementCoverageTest" tests="21" skipped="0" failures="0" errors="0" timestamp="2026-11-28T00:37:16.423Z" hostname="localhost" time="0.123">
+  <properties/>
+  <testcase name="reconciliation failure is distinct from absent profile evidence" classname="com.vantedge.app.w5.scoring.RequirementCoverageTest" time="0.009"/>
+  <testcase name="empty skill evidence keeps every requirement unassessed and inventory intact" classname="com.vantedge.app.w5.scoring.RequirementCoverageTest" time="0.007"/>
+  <testcase name="partial measurement persists a provisional score without changing legacy score" classname="com.vantedge.app.w5.scoring.RequirementCoverageTest" time="0.008"/>
+  <testcase name="preferred skill without matching profile evidence stays unassessed and is not a gap" classname="com.vantedge.app.w5.scoring.RequirementCoverageTest" time="0.004"/>
+  <testcase name="missing job required qualification is reconciled and blocks false completeness" classname="com.vantedge.app.w5.scoring.RequirementCoverageTest" time="0.006"/>
+  <testcase name="qualifications are assessed independently of skill evidence" classname="com.vantedge.app.w5.scoring.RequirementCoverageTest" time="0.004"/>
+  <testcase name="preferred skill with matching profile evidence is matched" classname="com.vantedge.app.w5.scoring.RequirementCoverageTest" time="0.004"/>
+  <testcase name="job required qualification with matching profile evidence is matched" classname="com.vantedge.app.w5.scoring.RequirementCoverageTest" time="0.005"/>
+  <testcase name="profile qualification not required by the job is not unreconciled and does not block completeness" classname="com.vantedge.app.w5.scoring.RequirementCoverageTest" time="0.005"/>
+  <testcase name="every gap has exactly one confirmed gap assessment" classname="com.vantedge.app.w5.scoring.RequirementCoverageTest" time="0.004"/>
+  <testcase name="inventory order is preserved" classname="com.vantedge.app.w5.scoring.RequirementCoverageTest" time="0.005"/>
+  <testcase name="confirmed gaps and unassessed requirements remain distinct" classname="com.vantedge.app.w5.scoring.RequirementCoverageTest" time="0.003"/>
+  <testcase name="fallback inventory keeps required requirements and does not invent preferred" classname="com.vantedge.app.w5.scoring.RequirementCoverageTest" time="0.004"/>
+  <testcase name="no eligible measured component yields a null provisional vacancy score" classname="com.vantedge.app.w5.scoring.RequirementCoverageTest" time="0.003"/>
+  <testcase name="fully measured record keeps provisional equal to legacy values" classname="com.vantedge.app.w5.scoring.RequirementCoverageTest" time="0.003"/>
+  <testcase name="inventory entries differing in classification status remain distinct" classname="com.vantedge.app.w5.scoring.RequirementCoverageTest" time="0.007"/>
+  <testcase name="legacy records keep unknown coverage null" classname="com.vantedge.app.w5.scoring.RequirementCoverageTest" time="0.0"/>
+  <testcase name="unmapped requirement is unassessed and is not a confirmed gap" classname="com.vantedge.app.w5.scoring.RequirementCoverageTest" time="0.003"/>
+  <testcase name="new records always persist a coverage inventory" classname="com.vantedge.app.w5.scoring.RequirementCoverageTest" time="0.004"/>
+  <testcase name="experience-only partial measurement normalizes measured vacancy components" classname="com.vantedge.app.w5.scoring.RequirementCoverageTest" time="0.008"/>
+  <testcase name="every matched required skill has exactly one matched assessment" classname="com.vantedge.app.w5.scoring.RequirementCoverageTest" time="0.01"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

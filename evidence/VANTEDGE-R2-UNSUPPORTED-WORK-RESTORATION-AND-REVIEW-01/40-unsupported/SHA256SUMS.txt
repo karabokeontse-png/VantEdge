@@ -1,0 +1,5 @@
+5b9ccfb9e99dcc18ed174c303312f2bfcf630d0f59496c24b94d27b4869328bc  /storage/emulated/0/Download/VANTEDGE-R2-RECON-2026-11-28/40-unsupported/CompatibilityRecordMapperUnknownQualificationTest.kt.unsupported.patch
+7dea512774adc512b998d27440dcf4ed4b52d7f28ca7a0aaa6f998ef904a6078  /storage/emulated/0/Download/VANTEDGE-R2-RECON-2026-11-28/40-unsupported/CycleViewModel.unsupported.patch
+4037f0f65e83bcfe9b9deffeb886c17851270def2cfec842d642e1e2289cef19  /storage/emulated/0/Download/VANTEDGE-R2-RECON-2026-11-28/40-unsupported/JobRequirementAdapterPhraseTest.kt.unsupported.patch
+26c57091a483ab16f50d83cc51275babaac52c9b2ce37fdd31def8ad0e561751  /storage/emulated/0/Download/VANTEDGE-R2-RECON-2026-11-28/40-unsupported/ScorePresentation.S2.unsupported.txt
+98fcfdd0dc94ab83fc83afb3713d808ad64ebfb55e2e339be68c40237995e858  /storage/emulated/0/Download/VANTEDGE-R2-RECON-2026-11-28/40-unsupported/WeakMatchPartialPresentationTest.kt.unsupported.patch

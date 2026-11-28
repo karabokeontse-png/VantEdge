@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.vantedge.app.w5.scoring.JobRequirementAdapterTest" tests="2" skipped="0" failures="0" errors="0" timestamp="2026-11-28T00:37:16.125Z" hostname="localhost" time="0.052">
+  <properties/>
+  <testcase name="adaptFromDescription discards overly long OCR blobs but captures valid short phrases" classname="com.vantedge.app.w5.scoring.JobRequirementAdapterTest" time="0.045"/>
+  <testcase name="adaptFromDescription extracts qualifications from non-technical job description" classname="com.vantedge.app.w5.scoring.JobRequirementAdapterTest" time="0.005"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

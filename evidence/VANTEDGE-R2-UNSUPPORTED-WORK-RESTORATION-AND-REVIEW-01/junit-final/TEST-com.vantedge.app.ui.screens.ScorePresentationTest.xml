@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.vantedge.app.ui.screens.ScorePresentationTest" tests="13" skipped="0" failures="0" errors="0" timestamp="2026-11-28T00:57:58.314Z" hostname="localhost" time="0.036">
+  <properties/>
+  <testcase name="complete record with confirmed gaps does not allow an eligibility claim" classname="com.vantedge.app.ui.screens.ScorePresentationTest" time="0.005"/>
+  <testcase name="complete record presents the eligibility summary" classname="com.vantedge.app.ui.screens.ScorePresentationTest" time="0.001"/>
+  <testcase name="legacy null completeness does not present eligibility as definitive" classname="com.vantedge.app.ui.screens.ScorePresentationTest" time="0.001"/>
+  <testcase name="unsupported AI claim is suppressed when gaps remain" classname="com.vantedge.app.ui.screens.ScorePresentationTest" time="0.0"/>
+  <testcase name="incomplete record does not present eligibility as definitive" classname="com.vantedge.app.ui.screens.ScorePresentationTest" time="0.0"/>
+  <testcase name="history score text hides null and incomplete records" classname="com.vantedge.app.ui.screens.ScorePresentationTest" time="0.011"/>
+  <testcase name="incomplete live record hides the score" classname="com.vantedge.app.ui.screens.ScorePresentationTest" time="0.002"/>
+  <testcase name="confirmed gaps suppress both Skills Match positive branches" classname="com.vantedge.app.ui.screens.ScorePresentationTest" time="0.001"/>
+  <testcase name="unassessed requirements do not allow an authoritative positive claim" classname="com.vantedge.app.ui.screens.ScorePresentationTest" time="0.0"/>
+  <testcase name="alternative positive AI claim is suppressed when gaps remain" classname="com.vantedge.app.ui.screens.ScorePresentationTest" time="0.002"/>
+  <testcase name="complete record presents the score" classname="com.vantedge.app.ui.screens.ScorePresentationTest" time="0.002"/>
+  <testcase name="legacy record with null completeness hides the score" classname="com.vantedge.app.ui.screens.ScorePresentationTest" time="0.001"/>
+  <testcase name="coverage helpers distinguish legacy from recorded inventories" classname="com.vantedge.app.ui.screens.ScorePresentationTest" time="0.005"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>
