@@ -17,8 +17,21 @@ object ScorePresentation {
     fun isAuthoritative(record: CompatibilityRecord): Boolean =
         ScoreCompleteness.isAuthoritative(record)
 
+    /**
+     * [CED-2.4.1] Positive full-eligibility claim gate (fail closed):
+     * authoritative evaluation AND zero confirmed gaps AND zero blocking
+     * unresolved MANDATORY/IMPORTANT/null-importance requirements.
+     */
     fun eligibilityClaimAllowed(record: CompatibilityRecord): Boolean =
-        isAuthoritative(record) && record.gaps.isEmpty()
+        isAuthoritative(record) &&
+            record.gaps.isEmpty() &&
+            !hasBlockingUnresolvedNonPreferred(record)
+
+    private fun hasBlockingUnresolvedNonPreferred(record: CompatibilityRecord): Boolean =
+        record.requirementAssessments.orEmpty().any {
+            it.state == RequirementAssessmentState.UNASSESSED &&
+                (it.importance == null || it.importance == "MANDATORY" || it.importance == "IMPORTANT")
+        }
 
     fun scoreText(record: CompatibilityRecord): String =
         if (isAuthoritative(record)) "${record.score}%" else "—"
