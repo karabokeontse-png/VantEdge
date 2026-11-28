@@ -1,6 +1,13 @@
 package com.vantedge.app.w5.scoring
 
 object GapAnalyzer {
+    fun jaccard(a: Set<String>, b: Set<String>): Double {
+        if (a.isEmpty() && b.isEmpty()) return 0.0
+        val union = a union b
+        if (union.isEmpty()) return 0.0
+        return (a intersect b).size.toDouble() / union.size.toDouble()
+    }
+
     fun analyze(profile: ValidatedProfile, job: ValidatedJob, assets: ValidationAssets): GapAnalysis {
         if (profile.skills.isEmpty()) {
             val unassessed = job.requiredSkills.map {
