@@ -106,8 +106,8 @@ class CompatibilityRecordMapper {
 
         val qualificationRatio = QualificationRatio(
             matched = gapAnalysis.matched.size,
-            total = gapAnalysis.matched.size + gapAnalysis.weak.size + gapAnalysis.missing.size,
-            gaps = gapAnalysis.weak.size + gapAnalysis.missing.size
+            total = gapAnalysis.matched.size + gapAnalysis.missing.size,
+            gaps = gapAnalysis.missing.size
         )
 
         val isDegraded = validatedJob.isDegraded
@@ -159,20 +159,22 @@ class CompatibilityRecordMapper {
 
         val gaps = gapAnalysis.missing.map {
             GapItem(skill = it, importance = "MANDATORY", description = "", experienceGap = false, platformGap = false, courses = emptyList())
-        } + gapAnalysis.weak.map {
-            GapItem(skill = it, importance = "IMPORTANT", description = "", experienceGap = false, platformGap = false, courses = emptyList())
-        } + missingQualifications.map {
-            GapItem(skill = "${it.category}: ${it.originalText}", importance = "MANDATORY", description = "", experienceGap = false, platformGap = false, courses = emptyList())
         }
 
         val criticalGapCount = gaps.count { it.importance == "MANDATORY" }
 
-        val qualificationNote = when {
-            missingQualifications.isNotEmpty() && matchedQualifications.isNotEmpty() -> {
-                " Matched: ${matchedQualifications.joinToString(", ") { "${it.category}: ${it.originalText}" }}. Missing: ${missingQualifications.joinToString(", ") { "${it.category}: ${it.originalText}" }}"
+        val unresolvedQualifications = when {
+            !qualificationsAssessed -> validatedJob.requiredQualifications
+            else -> validatedJob.requiredQualifications.filterNot { required ->
+                matchedQualifications.any { it.category == required.category && it.originalText == required.originalText }
             }
-            missingQualifications.isNotEmpty() -> {
-                " Missing qualifications: ${missingQualifications.joinToString(", ") { "${it.category}: ${it.originalText}" }}"
+        }
+        val qualificationNote = when {
+            unresolvedQualifications.isNotEmpty() && matchedQualifications.isNotEmpty() -> {
+                " Matched: ${matchedQualifications.joinToString(", ") { "${it.category}: ${it.originalText}" }}. Unassessed: ${unresolvedQualifications.joinToString(", ") { "${it.category}: ${it.originalText}" }}"
+            }
+            unresolvedQualifications.isNotEmpty() -> {
+                " Unassessed qualifications: ${unresolvedQualifications.joinToString(", ") { "${it.category}: ${it.originalText}" }}"
             }
             matchedQualifications.isNotEmpty() -> {
                 " All required qualifications matched: ${matchedQualifications.joinToString(", ") { "${it.category}: ${it.originalText}" }}"
@@ -187,7 +189,7 @@ class CompatibilityRecordMapper {
             certificationCount = normalizedProfile.certifications.size,
             skillCount = validatedProfile.skills.size,
             matchedCount = gapAnalysis.matched.size,
-            gapCount = gapAnalysis.missing.size + gapAnalysis.weak.size,
+            gapCount = gapAnalysis.missing.size,
             dataIntegrityNote = dataIntegrityNote
         )
 
@@ -398,13 +400,7 @@ class CompatibilityRecordMapper {
         val missing = canonical in missingSkills || evidence.originalText in missingSkills
 
         return when {
-            weak -> RequirementAssessment(
-                text = evidence.originalText,
-                state = RequirementAssessmentState.CONFIRMED_GAP,
-                canonical = canonical,
-                category = evidence.category.name,
-                importance = "IMPORTANT"
-            )
+            weak -> unassessed(evidence, UnassessedReason.WEAK_LEXICAL_MATCH)
             missing -> RequirementAssessment(
                 text = evidence.originalText,
                 state = RequirementAssessmentState.CONFIRMED_GAP,
@@ -460,10 +456,11 @@ class CompatibilityRecordMapper {
             )
             missing -> RequirementAssessment(
                 text = evidence.originalText,
-                state = RequirementAssessmentState.CONFIRMED_GAP,
+                state = RequirementAssessmentState.UNASSESSED,
                 canonical = canonical,
+                reason = UnassessedReason.PROFILE_QUALIFICATION_EVIDENCE_ABSENT.name,
                 category = evidence.category.name,
-                importance = "MANDATORY"
+                importance = importance
             )
             else -> RequirementAssessment(
                 text = evidence.originalText,

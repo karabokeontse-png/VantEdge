@@ -86,7 +86,7 @@ object ScorePresentation {
 
     fun unassessedReasonLabel(reason: String?): String = when (reason) {
         "PROFILE_SKILL_EVIDENCE_ABSENT" -> "No skill evidence in your profile"
-        "PROFILE_QUALIFICATION_EVIDENCE_ABSENT" -> "No qualification evidence in your profile"
+        "PROFILE_QUALIFICATION_EVIDENCE_ABSENT" -> "No evidence for this qualification in your profile"
         "TAXONOMY_MISS" -> "Not in the assessed requirement list"
         "UNSUPPORTED_CATEGORY" -> "This requirement type is not assessed yet"
         "PREFERENCE_NOT_ASSESSED" -> "Preferred item, not assessed"

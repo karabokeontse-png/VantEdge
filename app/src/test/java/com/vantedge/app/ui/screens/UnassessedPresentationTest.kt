@@ -80,8 +80,12 @@ class UnassessedPresentationTest {
             ScorePresentation.unassessedReasonLabel("PROFILE_SKILL_EVIDENCE_ABSENT")
         )
         assertEquals(
-            "No qualification evidence in your profile",
+            "No evidence for this qualification in your profile",
             ScorePresentation.unassessedReasonLabel("PROFILE_QUALIFICATION_EVIDENCE_ABSENT")
+        )
+        assertEquals(
+            "A related-looking term was found in your profile, but we could not establish whether it meets this requirement.",
+            ScorePresentation.unassessedReasonLabel("WEAK_LEXICAL_MATCH")
         )
         assertEquals(
             "Not in the assessed requirement list",

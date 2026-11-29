@@ -464,4 +464,101 @@ class RequirementCoverageTest {
         assertEquals("PROFILE_QUALIFICATION_EVIDENCE_ABSENT", assessment.reason)
         assertFalse(mapped.record.evaluationComplete!!)
     }
+
+
+    @Test
+    fun `weak lexical match is unassessed with weak reason and preserved importance`() {
+        val weakEvidence = RequirementEvidence(
+            originalText = "data analysis",
+            category = RequirementCategory.SKILL,
+            classificationStatus = ClassificationStatus.NORMALIZED,
+            matchedTaxonomySkill = "data analysis",
+            importance = "IMPORTANT"
+        )
+        val mapped = map(
+            profile(skills = listOf("data science")),
+            job(requiredSkills = listOf("data analysis")),
+            listOf(weakEvidence)
+        )
+        val assessment = mapped.record.requirementAssessments!!
+            .first { it.text == "data analysis" }
+        assertEquals(RequirementAssessmentState.UNASSESSED, assessment.state)
+        assertEquals("WEAK_LEXICAL_MATCH", assessment.reason)
+        assertEquals("IMPORTANT", assessment.importance)
+        assertTrue(mapped.record.gaps.none { it.skill == "data analysis" })
+        assertEquals(0, mapped.record.profileStats.gapCount)
+        assertEquals(0, mapped.record.qualificationRatio.gaps)
+        assertEquals(0, mapped.record.qualificationRatio.total)
+        assertEquals(
+            mapped.record.qualificationRatio.matched + mapped.record.qualificationRatio.gaps,
+            mapped.record.qualificationRatio.total
+        )
+        assertFalse(mapped.record.evaluationComplete!!)
+    }
+
+    @Test
+    fun `nonmatching required qualification is unassessed when other qualifications exist`() {
+        val mapped = map(
+            profile(qualifications = listOf(degree("Master of Business"))),
+            job(qualifications = listOf(degree("Bachelor of Law"))),
+            listOf(skill("Kotlin"), degree("Bachelor of Law"))
+        )
+        val assessment = mapped.record.requirementAssessments!!
+            .first { it.text == "Bachelor of Law" }
+        assertEquals(RequirementAssessmentState.UNASSESSED, assessment.state)
+        assertEquals("PROFILE_QUALIFICATION_EVIDENCE_ABSENT", assessment.reason)
+        assertEquals("MANDATORY", assessment.importance)
+        assertTrue(mapped.record.gaps.none { it.skill.startsWith("DEGREE:") })
+        assertFalse(mapped.record.evaluationComplete!!)
+    }
+
+    @Test
+    fun `nonmatching qualification preserves original importance`() {
+        val required = RequirementEvidence(
+            originalText = "Bachelor of Law",
+            category = RequirementCategory.DEGREE,
+            classificationStatus = ClassificationStatus.NORMALIZED,
+            importance = "IMPORTANT"
+        )
+        val mapped = map(
+            profile(qualifications = listOf(degree("Master of Business"))),
+            job(qualifications = listOf(required)),
+            listOf(skill("Kotlin"), required)
+        )
+        val assessment = mapped.record.requirementAssessments!!
+            .first { it.text == "Bachelor of Law" }
+        assertEquals(RequirementAssessmentState.UNASSESSED, assessment.state)
+        assertEquals("PROFILE_QUALIFICATION_EVIDENCE_ABSENT", assessment.reason)
+        assertEquals("IMPORTANT", assessment.importance)
+    }
+
+    @Test
+    fun `unassessed qualification note does not describe it as missing`() {
+        val mapped = map(
+            profile(),
+            job(qualifications = listOf(degree("Bachelor of Science"))),
+            listOf(skill("Kotlin"))
+        )
+        val note = mapped.record.dataIntegrityNote
+        assertTrue(note.contains("Unassessed"))
+        assertFalse(note.contains("Missing qualifications"))
+        assertFalse(note.contains("All required qualifications matched"))
+        assertEquals(note, mapped.record.profileStats.dataIntegrityNote)
+    }
+
+    @Test
+    fun `mixed qualification note distinguishes matched and unassessed requirements`() {
+        val mapped = map(
+            profile(qualifications = listOf(degree("Bachelor of Science"))),
+            job(qualifications = listOf(degree("Bachelor of Science"), degree("Master of Business"))),
+            listOf(skill("Kotlin"), degree("Bachelor of Science"), degree("Master of Business"))
+        )
+        val note = mapped.record.dataIntegrityNote
+        assertTrue(note.contains("Bachelor of Science"))
+        assertTrue(note.contains("Unassessed"))
+        assertTrue(note.contains("Master of Business"))
+        assertFalse(note.contains("Missing qualifications"))
+        assertFalse(note.contains("All required qualifications matched"))
+        assertEquals(note, mapped.record.profileStats.dataIntegrityNote)
+    }
 }

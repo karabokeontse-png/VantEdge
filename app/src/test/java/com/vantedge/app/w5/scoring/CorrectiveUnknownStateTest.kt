@@ -120,16 +120,17 @@ class CorrectiveUnknownStateTest {
     }
 
     @Test
-    fun `evidence-supported qualification gaps are preserved and complete`() {
+    fun `nonmatching qualification stays unassessed and incomplete`() {
         val assessed = profile().copy(qualifications = listOf(degree("Master of Business")))
         val mapped = map(assessed, job(degree("Bachelor of Science")))
 
         val assessment = mapped.record.requirementAssessments!!
             .first { it.text == "Bachelor of Science" }
-        assertEquals(RequirementAssessmentState.CONFIRMED_GAP, assessment.state)
-        assertNull(assessment.reason)
-        assertEquals(true, mapped.record.evaluationComplete)
-        assertTrue(mapped.record.gaps.any { it.skill == "DEGREE: Bachelor of Science" && it.importance == "MANDATORY" })
+        assertEquals(RequirementAssessmentState.UNASSESSED, assessment.state)
+        assertEquals("PROFILE_QUALIFICATION_EVIDENCE_ABSENT", assessment.reason)
+        assertEquals("MANDATORY", assessment.importance)
+        assertFalse(mapped.record.evaluationComplete!!)
+        assertTrue(mapped.record.gaps.none { it.skill.startsWith("DEGREE:") })
     }
 
     @Test

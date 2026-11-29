@@ -197,4 +197,40 @@ class ScorePresentationTest {
         assertEquals(listOf("Kotlin"), ScorePresentation.unassessedRequirements(recorded).map { it.text })
     }
 
+
+    @Test
+    fun `authoritative record with mandatory weak assessment suppresses positive claim`() {
+        val r = record(score = 85, complete = true).copy(
+            requirementAssessments = listOf(
+                RequirementAssessment(
+                    text = "data analysis",
+                    state = RequirementAssessmentState.UNASSESSED,
+                    reason = "WEAK_LEXICAL_MATCH",
+                    importance = "MANDATORY"
+                )
+            ),
+            eligibilitySummary = "You meet all requirements."
+        )
+        assertFalse(ScorePresentation.eligibilityClaimAllowed(r))
+        assertFalse(ScorePresentation.eligibilityBody(r).contains("You meet all requirements."))
+        assertEquals(SkillsMatchEmptyState.CONFIRMED_GAPS, ScorePresentation.skillsMatchEmptyState(r))
+    }
+
+    @Test
+    fun `authoritative record with mandatory unresolved qualification suppresses positive claim`() {
+        val r = record(score = 85, complete = true).copy(
+            requirementAssessments = listOf(
+                RequirementAssessment(
+                    text = "Bachelor of Law",
+                    state = RequirementAssessmentState.UNASSESSED,
+                    reason = "PROFILE_QUALIFICATION_EVIDENCE_ABSENT",
+                    importance = "MANDATORY"
+                )
+            ),
+            eligibilitySummary = "You meet all requirements."
+        )
+        assertFalse(ScorePresentation.eligibilityClaimAllowed(r))
+        assertFalse(ScorePresentation.eligibilityBody(r).contains("You meet all requirements."))
+        assertEquals(SkillsMatchEmptyState.CONFIRMED_GAPS, ScorePresentation.skillsMatchEmptyState(r))
+    }
 }
